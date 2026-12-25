@@ -39,31 +39,41 @@
         inset: 0;
         z-index: 2;
       }
+      /* Der Flügel als freigestellte Ebene über der Schrift: so liegt "Zürich" dahinter */
+      #wing {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: contain;
+        z-index: 3;
+      }
       #intro-title {
         position: absolute;
         left: 150px;
-        top: 105px;
+        top: 200px;
         text-align: left;
         font-family: "Alfa Slab One", serif;
-        font-size: 215px;
+        font-size: 300px;
         line-height: 1.1;
         letter-spacing: 0.03em;
         color: var(--accent, #ffeda3);
         text-shadow:
-          0 4px 28px rgba(12, 38, 84, 0.45),
-          0 1px 3px rgba(12, 38, 84, 0.5);
+          0 6px 34px rgba(12, 38, 84, 0.55),
+          0 2px 4px rgba(12, 38, 84, 0.55);
         white-space: nowrap;
       }
       #intro-line2 {
-        font-size: 120px;
-        letter-spacing: 0.16em;
-        margin-top: -22px;
-        padding-left: 8px;
+        font-size: 185px;
+        letter-spacing: 0.08em;
+        margin-top: -45px;
+        padding-left: 10px;
       }
       #intro-line2 .intro-cur i {
-        height: 105px;
-        width: 9px;
-        bottom: -8px;
+        height: 160px;
+        width: 12px;
+        bottom: -10px;
       }
       .intro-ch {
         display: inline-block;
@@ -80,8 +90,8 @@
         position: absolute;
         left: 10px;
         bottom: -10px;
-        width: 14px;
-        height: 185px;
+        width: 18px;
+        height: 255px;
         background: var(--accent, #ffeda3);
         box-shadow: 0 4px 28px rgba(12, 38, 84, 0.45);
         opacity: 0;
@@ -136,29 +146,28 @@
         </div>
       </div>
 
-      <audio id="key1" class="clip" src="assets/sfx/key-press.mp3" data-start="0.4" data-duration="0.4" data-track-index="2" data-volume="1.44" data-audio-group="sfx"></audio>
-      <audio id="key2" class="clip" src="assets/sfx/key-press.mp3" data-start="0.62" data-duration="0.4" data-track-index="3" data-volume="1.2" data-audio-group="sfx"></audio>
-      <audio id="key3" class="clip" src="assets/sfx/key-press.mp3" data-start="0.78" data-duration="0.4" data-track-index="4" data-volume="1.36" data-audio-group="sfx"></audio>
-      <audio id="key4" class="clip" src="assets/sfx/key-press.mp3" data-start="0.98" data-duration="0.4" data-track-index="2" data-volume="1.12" data-audio-group="sfx"></audio>
-      <audio id="key5" class="clip" src="assets/sfx/key-press.mp3" data-start="1.15" data-duration="0.4" data-track-index="3" data-volume="1.28" data-audio-group="sfx"></audio>
-      <audio id="key6" class="clip" src="assets/sfx/key-press.mp3" data-start="1.38" data-duration="0.4" data-track-index="4" data-volume="1.52" data-audio-group="sfx"></audio>
-      <audio id="key7" class="clip" src="assets/sfx/key-press.mp3" data-start="1.72" data-duration="0.4" data-track-index="2" data-volume="1.36" data-audio-group="sfx"></audio>
-      <audio id="key8" class="clip" src="assets/sfx/key-press.mp3" data-start="1.88" data-duration="0.4" data-track-index="3" data-volume="1.12" data-audio-group="sfx"></audio>
-      <audio id="key9" class="clip" src="assets/sfx/key-press.mp3" data-start="2.06" data-duration="0.4" data-track-index="4" data-volume="1.28" data-audio-group="sfx"></audio>
-      <audio id="key10" class="clip" src="assets/sfx/key-press.mp3" data-start="2.25" data-duration="0.4" data-track-index="2" data-volume="1.52" data-audio-group="sfx"></audio>
-
-      <audio
-        id="music"
+      <video
+        id="wing"
         class="clip"
-        src="assets/music.mp3"
+        src="assets/wing-front.webm"
         data-start="0"
-        data-duration="15.56"
-        data-track-index="5"
-        data-volume="1"
-        data-fade-out="1.2"
-        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.4},{"t":2.6,"v":0.4},{"t":3.33,"v":1}]}]}'
-        data-audio-group="music"
-      ></audio>
+        data-duration="3.33"
+        data-track-index="6"
+        muted
+        playsinline
+      ></video>
+
+      <audio id="key1" class="clip" src="assets/sfx/key-press.mp3" data-start="0.4" data-duration="0.4" data-track-index="2" data-volume="0.9" data-audio-group="sfx"></audio>
+      <audio id="key2" class="clip" src="assets/sfx/key-press.mp3" data-start="0.62" data-duration="0.4" data-track-index="3" data-volume="0.75" data-audio-group="sfx"></audio>
+      <audio id="key3" class="clip" src="assets/sfx/key-press.mp3" data-start="0.78" data-duration="0.4" data-track-index="4" data-volume="0.85" data-audio-group="sfx"></audio>
+      <audio id="key4" class="clip" src="assets/sfx/key-press.mp3" data-start="0.98" data-duration="0.4" data-track-index="2" data-volume="0.7" data-audio-group="sfx"></audio>
+      <audio id="key5" class="clip" src="assets/sfx/key-press.mp3" data-start="1.15" data-duration="0.4" data-track-index="3" data-volume="0.8" data-audio-group="sfx"></audio>
+      <audio id="key6" class="clip" src="assets/sfx/key-press.mp3" data-start="1.38" data-duration="0.4" data-track-index="4" data-volume="0.95" data-audio-group="sfx"></audio>
+      <audio id="key7" class="clip" src="assets/sfx/key-press.mp3" data-start="1.72" data-duration="0.4" data-track-index="2" data-volume="0.85" data-audio-group="sfx"></audio>
+      <audio id="key8" class="clip" src="assets/sfx/key-press.mp3" data-start="1.88" data-duration="0.4" data-track-index="3" data-volume="0.7" data-audio-group="sfx"></audio>
+      <audio id="key9" class="clip" src="assets/sfx/key-press.mp3" data-start="2.06" data-duration="0.4" data-track-index="4" data-volume="0.8" data-audio-group="sfx"></audio>
+      <audio id="key10" class="clip" src="assets/sfx/key-press.mp3" data-start="2.25" data-duration="0.4" data-track-index="2" data-volume="0.95" data-audio-group="sfx"></audio>
+
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -169,12 +178,7 @@
       const type = (t, from, to) => {
         tl.set(cur(from), { opacity: 0 }, t);
         tl.set(cur(to), { opacity: 1 }, t);
-        tl.fromTo(
-          "#intro-l" + to,
-          { opacity: 0, scale: 1.14, y: -6 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.07, ease: "power3.out" },
-          t,
-        );
+        tl.set("#intro-l" + to, { opacity: 1 }, t);
       };
       tl.set(cur(0), { opacity: 1 }, 0.1);
       keys.slice(0, 6).forEach((t, i) => type(t, i, i + 1));
@@ -188,8 +192,8 @@
       // Titel blendet kurz vor dem Schnitt aus
       tl.fromTo(
         "#intro-title",
-        { opacity: 1, filter: "blur(0px)" },
-        { opacity: 0, filter: "blur(6px)", duration: 0.28, ease: "power2.in" },
+        { opacity: 1 },
+        { opacity: 0, duration: 0.28, ease: "power2.in" },
         3.0,
       );
       window.__timelines["main"] = tl;
